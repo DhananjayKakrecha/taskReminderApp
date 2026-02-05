@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Dashboard | Airport Board</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/static/css/airport_theme.css" />
+    <link rel="stylesheet" href="/static/css/responsive.css" />
+  </head>
+  <body>
+    <div class="container-fluid">
+      <!-- TOP BAR -->
+      <div
+        class="dashboard-header d-flex justify-content-between align-items-center p-3"
+      >
+        <h3 style="letter-spacing: 3px">📋 TASK REMINDER BOARD</h3>
+        <div class="dashboard-controls">
+          <button class="btn btn-airport me-2" onclick="goToTasks()">
+            MANAGE TASKS
+          </button>
+          <button class="btn btn-secondary" onclick="toggleFullscreen()">
+            FULLSCREEN
+          </button>
+          <button class="btn btn-danger" onclick="logout()">LOGOUT</button>
+        </div>
+      </div>
+
+      <!-- BOARD -->
+      <div id="boardWrapper" class="board-wrapper">
+        <div class="board-container">
+          <div class="board-header">
+            <div>TASK</div>
+            <div>GROUP</div>
+            <div>USER</div>
+            <div>DEADLINE</div>
+            <div>PRIORITY</div>
+            <div>STATUS</div>
+          </div>
+
+          <!-- TASK ROWS -->
+          <div id="taskBoard"></div>
+
+          <!-- EMPTY STATE -->
+          <div
+            id="emptyState"
+            class="text-center text-dim mt-4"
+            style="display: none"
+          >
+            NO TASKS AVAILABLE
+          </div>
+        </div>
+        <!-- SORT CONTROLS -->
+        <div class="d-flex gap-2 align-items-center mt-2 px-3">
+          <select
+            id="sortBySelect"
+            class="form-select bg-dark text-light border-secondary"
+            style="width: 180px"
+          >
+            <option value="created_at">Sort: Latest</option>
+            <option value="deadline">Sort: Deadline</option>
+            <option value="priority">Sort: Priority</option>
+            <option value="title">Sort: Title</option>
+          </select>
+
+          <select
+            id="sortOrderSelect"
+            class="form-select bg-dark text-light border-secondary"
+            style="width: 120px"
+          >
+            <option value="desc">DESC</option>
+            <option value="asc">ASC</option>
+          </select>
+        </div>
+
+        <!-- PAGINATION CONTROLS -->
+        <div
+          class="d-flex justify-content-between align-items-center mt-3 px-3"
+        >
+          <div class="text-dim">
+            Show
+            <input
+              type="number"
+              id="pageSizeInput"
+              value="2"
+              min="1"
+              max="100"
+              style="
+                width: 70px;
+                background: #000;
+                color: #fff;
+                border: 1px solid #444;
+                padding: 4px;
+              "
+            />
+            tasks per page
+          </div>
+
+          <div class="d-flex align-items-center gap-2">
+            <button class="btn btn-secondary btn-sm" onclick="prevPage()">
+              ◀ Prev
+            </button>
+
+            <span id="pageInfo" class="text-dim"></span>
+
+            <button class="btn btn-secondary btn-sm" onclick="nextPage()">
+              Next ▶
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/static/js/config.js"></script>
+    <script src="/static/js/auth.js"></script>
+    <script src="/static/js/utils.js"></script>
+    <script src="/static/js/dashboard.js"></script>
+  </body>
+</html>

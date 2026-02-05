@@ -1,0 +1,33 @@
+/* =========================
+   RESPONSIVE RULES
+========================= */
+
+/* Mobile */
+@media (max-width: 768px) {
+    .board-header,
+    .task-row {
+      grid-template-columns: 2fr 1fr 1fr;
+      font-size: 1rem;
+    }
+  
+    .board-header div:nth-child(n + 4),
+    .task-row div:nth-child(n + 4) {
+      display: none;
+    }
+  
+    .board-title {
+      font-size: 1.5rem;
+    }
+  }
+  
+  /* Large Monitor (TV / Big Screen) */
+  @media (min-width: 1600px) {
+    .task-row {
+      font-size: 1.6rem;
+    }
+  
+    .board-title {
+      font-size: 3rem;
+    }
+  }
+  

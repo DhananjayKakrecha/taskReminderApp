@@ -1,0 +1,391 @@
+/* =========================
+   AIRPORT BOARD THEME
+========================= */
+
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap");
+
+:root {
+  --bg-dark: #05080f;
+  --bg-board: #0b1220;
+  --text-main: #eaeaea;
+  --text-dim: #9aa4b2;
+
+  --low: #00ff7f;
+  --medium: #ffd700;
+  --high: #ff8c00;
+  --critical: #ff0033;
+
+  --border: #1f2a44;
+}
+
+/* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "JetBrains Mono", monospace;
+}
+
+body {
+  background: var(--bg-dark);
+  color: var(--text-main);
+  min-height: 100vh;
+}
+
+/* Board Container */
+.board-container {
+  background: var(--bg-board);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  margin: 20px;
+}
+
+/* Board Title */
+.board-title {
+  text-align: center;
+  font-size: 2.2rem;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+  color: #00c8ff;
+}
+
+/* Table Header */
+.board-header {
+  display: grid;
+  grid-template-columns: 3fr 1.5fr 1.5fr 2fr 1fr 1fr;
+  padding: 10px 0;
+  border-bottom: 2px solid var(--border);
+  font-size: 1.1rem;
+  color: var(--text-dim);
+}
+
+/* Task Row */
+.task-row {
+  display: grid;
+  grid-template-columns: 3fr 1.5fr 1.5fr 2fr 1fr 1fr;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 1.2rem;
+  align-items: center;
+}
+
+/* Priority Colors */
+.priority-low {
+  color: var(--low);
+}
+.priority-medium {
+  color: var(--medium);
+}
+.priority-high {
+  color: var(--high);
+}
+.priority-critical {
+  color: var(--critical);
+  animation: blink 1s infinite;
+}
+
+/* Deadline Highlighting */
+.deadline-overdue {
+  background: rgba(255, 0, 51, 0.2);
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+.deadline-soon {
+  background: rgba(255, 140, 0, 0.2);
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+/* Status */
+.status-pending {
+  color: #00c8ff;
+}
+.status-completed {
+  color: #00ff7f;
+  text-decoration: line-through;
+}
+
+/* Blink Animation */
+@keyframes blink {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* Buttons */
+.btn-airport {
+  background: #00c8ff;
+  color: #000;
+  font-weight: bold;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  transition: 0.2s;
+}
+
+.btn-airport:hover {
+  background: #00a3cc;
+}
+
+/* =========================
+   AIRPORT BOARD ANIMATIONS
+========================= */
+
+/* Row Fade-in Animation */
+.task-row {
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Glow effect for critical priority */
+.priority-critical {
+  text-shadow: 0 0 8px rgba(255, 0, 51, 0.8);
+}
+
+/* Loading Skeleton */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #0b1220 25%,
+    #1a2438 37%,
+    #0b1220 63%
+  );
+  background-size: 400% 100%;
+  animation: skeleton-loading 1.2s ease-in-out infinite;
+  border-radius: 4px;
+  height: 20px;
+  margin: 8px 0;
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+/* Fullscreen Monitor Mode */
+.fullscreen-board {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-dark);
+  z-index: 9999;
+  overflow: auto;
+}
+
+.tag-input-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid #444;
+  border-radius: 6px;
+  background: #000;
+}
+
+.tag {
+  background: #0dcaf0;
+  color: #000;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tag span {
+  cursor: pointer;
+  color: #000;
+  font-weight: bold;
+}
+
+/* Fullscreen board layout */
+.board-wrapper.fullscreen-mode {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #000;
+  z-index: 9999;
+  padding: 20px;
+  overflow: auto;
+}
+
+.board-wrapper.fullscreen-mode .board-container {
+  width: 100%;
+  height: 100%;
+  font-size: 1.4rem;
+}
+
+/* ============================= */
+/* TV MODE (Airport Display Mode) */
+/* ============================= */
+
+body.tv-mode .dashboard-header,
+body.tv-mode .dashboard-controls,
+body.tv-mode .dashboard-footer,
+body.tv-mode button {
+  display: none !important;
+}
+
+body.tv-mode .board-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #000;
+  padding: 0 !important;
+  z-index: 9999;
+}
+
+body.tv-mode .board-container {
+  width: 100%;
+  height: 100%;
+  font-size: 1.6rem;
+  margin: 0 !important;
+  border-radius: 0;
+}
+
+/* ============================= */
+/* CRITICAL TASK BLINK EFFECT */
+/* ============================= */
+
+.priority-critical {
+  color: #ff0000;
+  font-weight: bold;
+  animation: blink-critical 1s infinite;
+}
+
+@keyframes blink-critical {
+  0%   { opacity: 1; background: transparent; }
+  50%  { opacity: 0.3; background: rgba(255, 0, 0, 0.2); }
+  100% { opacity: 1; background: transparent; }
+}
+
+/* Optional glow effect */
+.priority-critical {
+  text-shadow: 0 0 8px red;
+}
+
+/* =========================
+   BIG SCREEN AIRPORT MODE
+========================= */
+
+/* 🔥 HUGE FONT SIZE FOR FAR VIEW */
+.task-row {
+  font-size: 2rem !important; /* base size */
+  font-weight: 700;
+  padding: 18px 12px;
+  line-height: 1.4;
+}
+
+/* Make TASK title even bigger */
+.task-title {
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/* Header bigger too */
+.board-header,
+.task-row {
+  display: grid;
+  grid-template-columns: 
+    minmax(280px, 3fr)   /* TASK */
+    minmax(140px, 1.2fr) /* GROUP */
+    minmax(180px, 1.5fr) /* USER */
+    minmax(160px, 1.2fr) /* DEADLINE */
+    minmax(120px, 1fr)   /* PRIORITY */
+    minmax(120px, 1fr);  /* STATUS */
+  align-items: center;
+  column-gap: 12px;
+}
+
+.task-row > div,
+.board-header > div {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.task-title {
+  white-space: normal !important;
+  line-height: 1.2;
+}
+
+
+/* =========================
+   PRIORITY BACKGROUND COLORS
+========================= */
+
+/* 🟢 LOW */
+.row-low {
+  background: rgba(0, 255, 127, 0.08);
+}
+
+/* 🟡 MEDIUM */
+.row-medium {
+  background: rgba(255, 215, 0, 0.12);
+}
+
+/* 🟠 HIGH */
+.row-high {
+  background: rgba(255, 140, 0, 0.18);
+}
+
+/* 🔴 CRITICAL (VERY STRONG) */
+.row-critical {
+  background: rgba(255, 0, 0, 0.25);
+  border-left: 8px solid red;
+  animation: blink-critical-bg 1s infinite;
+}
+
+/* CRITICAL blinking background */
+@keyframes blink-critical-bg {
+  0%   { background: rgba(255, 0, 0, 0.25); }
+  50%  { background: rgba(255, 0, 0, 0.5); }
+  100% { background: rgba(255, 0, 0, 0.25); }
+}
+
+/* =========================
+   TV MODE EXTRA BIG FONT
+========================= */
+
+body.tv-mode .task-row {
+  font-size: 2.6rem !important;
+}
+
+body.tv-mode .task-title {
+  font-size: 3.2rem !important;
+}
+
+body.tv-mode .board-header {
+  font-size: 2rem;
+}
+
+body.monitor-mode .task-row {
+  font-size: 3.2rem !important;
+}
+
+body.monitor-mode .task-title {
+  font-size: 3.8rem !important;
+}
